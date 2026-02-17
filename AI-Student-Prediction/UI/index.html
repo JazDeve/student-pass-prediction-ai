@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Student Pass/Fail - brain.js</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            direction: rtl;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-left: 8px;
+        }
+
+        pre {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        .row {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>חיזוי מעבר/כישלון תלמיד (brain.js)</h1>
+
+    <div class="row">
+        <label>Train CSV:
+            <input id="trainFile" type="file" accept=".csv" />
+        </label>
+    </div>
+
+    <div class="row">
+        <label>Test CSV:
+            <input id="testFile" type="file" accept=".csv" />
+        </label>
+    </div>
+
+    <div class="row" style="margin-top:12px;">
+        <button id="btnTrain">אימון</button>
+        <button id="btnTest" disabled>בדיקה</button>
+        <button id="btnExperiments">ניסויים (4 ו־6)</button>
+    </div>
+
+    <h3>Results</h3>
+    <table border="1" id="resultsTable" style="margin-top:10px;">
+        <thead>
+            <tr>
+                <th>Model</th>
+                <th>Error</th>
+                <th>Accuracy</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+
+    <h3>פלט</h3>
+    <pre id="out">מוכן…</pre>
+
+    <!-- brain.js -->
+    <script src="https://unpkg.com/brain.js"></script> <!-- PapaParse -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <script src="../src/app.js"></script>
+</body>
+
+</html>
